@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>さかあが | Portfolio</title>
+<meta name="description" content="さかあがのポートフォリオ。Webツール、ビジュアル作品、文章をまとめています。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --washi: #f7f3ea;
+    --washi-deep: #efe8d8;
+    --ink: #1f2a44;
+    --ai: #2e4a6b;
+    --shu: #c0462b;
+    --muted: #6b6558;
+    --line: rgba(31, 42, 68, 0.14);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+    background: var(--washi);
+    color: var(--ink);
+    line-height: 1.85;
+    letter-spacing: 0.02em;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .serif { font-family: "Noto Serif JP", serif; font-weight: 600; }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  .container { width: min(1040px, 92%); margin: 0 auto; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(247, 243, 234, 0.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  header .container {
+    display: flex; justify-content: space-between; align-items: center;
+    height: 64px;
+  }
+  .logo { font-family: "Noto Serif JP", serif; font-size: 1.1rem; text-decoration: none; }
+  .logo span { color: var(--shu); }
+  nav a {
+    margin-left: 1.5rem; text-decoration: none; font-size: 0.9rem; color: var(--muted);
+  }
+  nav a:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero { padding: 7rem 0 6rem; position: relative; overflow: hidden; }
+  .hero::before {
+    content: "";
+    position: absolute; right: -8%; top: 4rem;
+    width: 340px; height: 340px; border-radius: 50%;
+    background: var(--shu); opacity: 0.12;
+  }
+  .hero .eyebrow {
+    font-size: 0.85rem; color: var(--shu); letter-spacing: 0.25em; margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.3; margin-bottom: 1.5rem;
+  }
+  .hero p { max-width: 36em; color: var(--muted); }
+  .hero .cta {
+    display: inline-block; margin-top: 2.2rem;
+    padding: 0.85rem 2rem; border: 1px solid var(--ink); border-radius: 999px;
+    text-decoration: none; transition: background 0.2s, color 0.2s;
+  }
+  .hero .cta:hover { background: var(--ink); color: var(--washi); }
+
+  section { padding: 5.5rem 0; border-top: 1px solid var(--line); }
+  .section-title { margin-bottom: 2.5rem; }
+  .section-title small {
+    display: block; font-family: "Zen Kaku Gothic New", sans-serif;
+    font-size: 0.8rem; color: var(--shu); letter-spacing: 0.2em; margin-bottom: 0.4rem;
+  }
+  .section-title h2 { font-size: 1.8rem; }
+
+  /* Works */
+  .grid {
+    display: grid; gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+  .card {
+    background: #fffdf8; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.8rem; text-decoration: none; display: flex; flex-direction: column;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(31, 42, 68, 0.08); }
+  .card .tag {
+    align-self: flex-start; font-size: 0.75rem; color: var(--ai);
+    border: 1px solid var(--ai); border-radius: 999px; padding: 0.15rem 0.7rem; margin-bottom: 1rem;
+  }
+  .card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+  .card p { font-size: 0.92rem; color: var(--muted); flex: 1; }
+  .card .more { margin-top: 1rem; font-size: 0.85rem; color: var(--shu); }
+
+  /* Visual */
+  .visual { columns: 3; column-gap: 1.2rem; }
+  .visual figure { break-inside: avoid; margin-bottom: 1.6rem; }
+  .visual img { width: 100%; height: auto; border-radius: var(--radius); }
+  .visual figcaption { margin-top: 0.5rem; line-height: 1.6; }
+  .visual strong { display: block; font-family: "Noto Serif JP", serif; font-weight: 600; font-size: 0.95rem; }
+  .visual span { font-size: 0.78rem; color: var(--muted); }
+
+  /* About */
+  .about { display: grid; gap: 3rem; grid-template-columns: 1fr 1.4fr; }
+  .about .avatar {
+    width: 100%; aspect-ratio: 1; border-radius: 50%;
+    background: var(--washi-deep); border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Noto Serif JP", serif; font-size: 2.4rem; color: var(--ai);
+  }
+  .skills { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0; }
+  .skills span {
+    font-size: 0.85rem; background: var(--washi-deep); padding: 0.3rem 0.9rem; border-radius: 999px;
+  }
+
+  /* Writing */
+  .list a {
+    display: flex; justify-content: space-between; gap: 1rem;
+    padding: 1.2rem 0; border-bottom: 1px solid var(--line); text-decoration: none;
+  }
+  .list a:hover h3 { color: var(--shu); }
+  .list h3 { font-size: 1.02rem; transition: color 0.2s; }
+  .list time { font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+
+  /* Contact */
+  .contact { text-align: center; }
+  .contact p { color: var(--muted); margin-bottom: 1.8rem; }
+  .contact .links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .contact .links a {
+    padding: 0.7rem 1.6rem; border: 1px solid var(--ink); border-radius: 999px;
+    text-decoration: none; font-size: 0.92rem;
+  }
+  .contact .links a:hover { background: var(--ink); color: var(--washi); }
+
+  footer { padding: 2.5rem 0; text-align: center; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--line); }
+
+  /* Responsive */
+  @media (max-width: 760px) {
+    nav a { margin-left: 0.9rem; font-size: 0.82rem; }
+    .about { grid-template-columns: 1fr; }
+    .about .avatar { max-width: 180px; }
+    section { padding: 4rem 0; }
+    .visual { columns: 2; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <a href="#top" class="logo">さかあが<span>.</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#works">作品</a>
+      <a href="#visual">ビジュアル</a>
+      <a href="#writing">文章</a>
+      <a href="#contact">連絡先</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="container">
+      <p class="eyebrow">WEB DEVELOPER / CREATOR</p>
+      <h1>道具を、<br>ひとつずつ丁寧に。</h1>
+      <p>Webツールやアプリを一人で企画から公開まで手がけています。実用性と、触れていて心地よい体験のバランスを大切にしています。</p>
+      <a href="#works" class="cta">作品を見る</a>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="container about">
+      <div>
+        <div class="avatar">さ</div>
+      </div>
+      <div>
+        <div class="section-title">
+          <small>ABOUT</small>
+          <h2>さかあが</h2>
+        </div>
+        <p>自分がほしいと思ったWebアプリを、Claudeなどを使って開発しています。実装には主にCloudflareを利用しています。</p>
+        <div class="skills">
+          <span>HTML / CSS / JavaScript</span>
+          <span>Three.js</span>
+          <span>Cloudflare Workers / Pages</span>
+          <span>D1 / KV</span>
+          <span>GitHub Pages</span>
+          <span>Vercel</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="container">
+      <div class="section-title">
+        <small>WORKS</small>
+        <h2>Webツール・アプリ</h2>
+      </div>
+      <div class="grid">
+        <a class="card" href="https://tsukutta.app/apps/7c82391d-9226-45da-a45f-db4ea8504254" target="_blank" rel="noopener">
+          <span class="tag">Web App</span>
+          <h3>Markdown音声リーダー</h3>
+          <p>Markdownなどの文書を音声で読み上げる「MD Reader」。</p>
+          <span class="more">Tsukuttaで見る →</span>
+        </a>
+        <a class="card" href="https://tsukutta.app/apps/58246698-e3fc-4333-b119-9b6ff67ac7f4" target="_blank" rel="noopener">
+          <span class="tag">Tool</span>
+          <h3>音楽認識ツール</h3>
+          <p>音楽を認識するためのツールです。</p>
+          <span class="more">Tsukuttaで見る →</span>
+        </a>
+        <a class="card" href="https://tsukutta.app/apps/85446cf4-c560-43d3-8ba5-1f271f68f561" target="_blank" rel="noopener">
+          <span class="tag">Web App</span>
+          <h3>引っ越しTo-Do</h3>
+          <p>引っ越しのやることを、忘れないように管理できます。</p>
+          <span class="more">Tsukuttaで見る →</span>
+        </a>
+        <a class="card" href="https://tsukutta.app/apps/60c97452-9aa6-457b-91b2-cd886a46a31c" target="_blank" rel="noopener">
+          <span class="tag">Tool</span>
+          <h3>APIテスター</h3>
+          <p>APIの動作を確かめるためのツールです。</p>
+          <span class="more">Tsukuttaで見る →</span>
+        </a>
+        <a class="card" href="https://tsukutta.app/apps/986b5425-b25c-4de2-a79c-e140ca64183a" target="_blank" rel="noopener">
+          <span class="tag">Game</span>
+          <h3>ChemiPlay 〜元素マスター〜</h3>
+          <p>遊びながら元素に親しめるアプリです。</p>
+          <span class="more">Tsukuttaで見る →</span>
+        </a>
+        <a class="card" href="https://tsukutta.app/apps/f31576b3-5f17-415b-8e19-55929298b498" target="_blank" rel="noopener">
+          <span class="tag">Linux</span>
+          <h3>Penguin Control Center (PCC)</h3>
+          <p>LinuxのコマンドをGUIで、学びながら管理します。</p>
+          <span class="more">Tsukuttaで見る →</span>
+        </a>
+        <a class="card" href="https://tsukutta.app/apps/763c9865-452a-4539-82d2-f87f236f7293" target="_blank" rel="noopener">
+          <span class="tag">Tool</span>
+          <h3>OSS License Chooser</h3>
+          <p>公開方針に合うOSSライセンス選びを手助けします。</p>
+          <span class="more">Tsukuttaで見る →</span>
+        </a>
+        <a class="card" href="https://tsukutta.app/apps/055dd454-96a4-40ee-ae3f-d7149102a4b7" target="_blank" rel="noopener">
+          <span class="tag">Tool</span>
+          <h3>DNS現在地チェッカー</h3>
+          <p>ネームサーバーや各種DNSレコードの設定状況を確認し、問い合わせに使える形でコピーできます。</p>
+          <span class="more">Tsukuttaで見る →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="visual">
+    <div class="container">
+      <div class="section-title">
+        <small>VISUAL</small>
+        <h2>ビジュアル作品</h2>
+      </div>
+      <div class="visual">
+        <figure>
+          <img src="images/kanransha.webp" alt="雨上がりの観覧車" width="1200" height="1600" loading="lazy">
+          <figcaption><strong>雨上がりの観覧車</strong><span>横浜</span></figcaption>
+        </figure>
+        <figure>
+          <img src="images/umijigoku.webp" alt="湯けむりの青" width="1200" height="1600" loading="lazy">
+          <figcaption><strong>湯けむりの青</strong><span>別府・海地獄</span></figcaption>
+        </figure>
+        <figure>
+          <img src="images/drive.webp" alt="車窓の夕焼け" width="1600" height="1200" loading="lazy">
+          <figcaption><strong>車窓の夕焼け</strong></figcaption>
+        </figure>
+        <figure>
+          <img src="images/harbor.webp" alt="港に沈む夕日" width="1200" height="1600" loading="lazy">
+          <figcaption><strong>港に沈む夕日</strong><span>東京</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="writing">
+    <div class="container">
+      <div class="section-title">
+        <small>WRITING</small>
+        <h2>文章</h2>
+      </div>
+      <div class="list">
+        <a href="https://tsukutta.app/stories/sakaaga/analytics-1" target="_blank" rel="noopener">
+          <h3>自作アプリに解析は必要？</h3>
+          <time>2026.11.16</time>
+        </a>
+        <a href="https://tsukutta.app/stories/sakaaga/markdow-voice-reader-2" target="_blank" rel="noopener">
+          <h3>Markdown音声リーダーを更新しました</h3>
+          <time>2026.09.14</time>
+        </a>
+        <a href="https://tsukutta.app/stories/sakaaga/oss-license-chooser-1" target="_blank" rel="noopener">
+          <h3>OSSライセンス選びで、公開直前に止まらないために</h3>
+          <time>2026.08.18</time>
+        </a>
+        <a href="https://tsukutta.app/stories/sakaaga/markdow-voice-reader-1" target="_blank" rel="noopener">
+          <h3>読む時間がないので「読んでくれる」アプリを作った</h3>
+          <time>2026.07.24</time>
+        </a>
+        <a href="https://tsukutta.app/stories/sakaaga/api" target="_blank" rel="noopener">
+          <h3>APIテスターがおもったより伸びた！</h3>
+          <time>2026.06.21</time>
+        </a>
+        <a href="https://tsukutta.app/stories/sakaaga/to-do" target="_blank" rel="noopener">
+          <h3>引っ越しTo-Doを作った理由</h3>
+          <time>2026.05.11</time>
+        </a>
+        <a href="https://tsukutta.app/stories/sakaaga/s-8aff0665" target="_blank" rel="noopener">
+          <h3>最近作ってるアプリについて</h3>
+          <time>2026.04.23</time>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="section-title">
+        <small>CONTACT</small>
+        <h2>お仕事のご相談・お問い合わせ</h2>
+      </div>
+      <p>制作のご相談や、作品についてのご質問はお気軽にどうぞ。</p>
+      <div class="links">
+        <a href="mailto:debunk_exalted873@passinbox.com">メール</a>
+        <a href="https://github.com/Sakaaga" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://x.com/Sakaaga_scratch" target="_blank" rel="noopener">X</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">© さかあが. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
